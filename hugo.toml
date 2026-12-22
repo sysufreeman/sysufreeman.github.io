@@ -45,6 +45,24 @@ enableEmoji = true
   hideSummary = false
   showtoc = true
   tocopen = false
+  # 全站默认开启评论；某篇文章不想开评论就在 front matter 写 comments: false
+  comments = true
+
+  # giscus 评论（基于 GitHub Discussions，免费）
+  # 注意：Hugo 会把配置键统一转成小写，所以这里必须用小写键名
+  [params.giscus]
+    repo = "sysufreeman/sysufreeman.github.io"
+    repoid = "R_kgDOWdPSaw"
+    category = "Announcements"
+    categoryid = "DIC_kwDOWdPSa84DOF_y"
+    mapping = "pathname"          # 按文章 URL 匹配 discussion，最可靠
+    strict = "0"
+    reactionsenabled = "1"        # 允许给评论点表情
+    emitmetadata = "0"
+    inputposition = "bottom"      # 评论框在列表下方
+    theme = "preferred_color_scheme"
+    lang = "zh-CN"
+    title = "评论"
 
   # 首页自我介绍
   [params.homeInfoParams]

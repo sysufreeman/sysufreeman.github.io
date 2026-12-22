@@ -1,0 +1,74 @@
+{{- /* giscus 评论系统 —— 配置见 hugo.toml 的 [params.giscus] */ -}}
+{{- $g := site.Params.giscus -}}
+{{- if and $g $g.repo $g.repoid $g.category $g.categoryid -}}
+<div class="comments" id="comments">
+  {{- with $g.title }}
+  <h3 class="comments-title">{{ . }}</h3>
+  {{- end }}
+  <script
+    src="https://giscus.app/client.js"
+    data-repo="{{ $g.repo }}"
+    data-repo-id="{{ $g.repoid }}"
+    data-category="{{ $g.category }}"
+    data-category-id="{{ $g.categoryid }}"
+    data-mapping="{{ $g.mapping | default "pathname" }}"
+    data-strict="{{ $g.strict | default "0" }}"
+    data-reactions-enabled="{{ $g.reactionsenabled | default "1" }}"
+    data-emit-metadata="{{ $g.emitmetadata | default "0" }}"
+    data-input-position="{{ $g.inputposition | default "bottom" }}"
+    data-theme="{{ $g.theme | default "preferred_color_scheme" }}"
+    data-lang="{{ $g.lang | default "zh-CN" }}"
+    data-loading="lazy"
+    crossorigin="anonymous"
+    async>
+  </script>
+  <noscript>
+    <p class="comments-noscript">评论由 giscus 提供，需要启用 JavaScript。</p>
+  </noscript>
+</div>
+
+{{- /* 让 giscus 跟随 PaperMod 的亮/暗主题切换 */ -}}
+<script>
+  (function () {
+    var GISCUS_ORIGIN = "https://giscus.app";
+
+    function paperTheme() {
+      var attr = document.documentElement.dataset.theme;
+      if (attr === "dark" || attr === "light") return attr;
+      try {
+        var pref = localStorage.getItem("pref-theme");
+        if (pref === "dark" || pref === "light") return pref;
+      } catch (e) {}
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) return "dark";
+      return "light";
+    }
+
+    function send(theme) {
+      var frame = document.querySelector("iframe.giscus-frame");
+      if (!frame || !frame.contentWindow) return false;
+      frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme } } }, GISCUS_ORIGIN);
+      return true;
+    }
+
+    /* giscus 是异步加载的，iframe 出现后需要补发一次主题 */
+    function syncWhenReady(attempt) {
+      if (send(paperTheme())) return;
+      if (attempt < 80) {
+        setTimeout(function () { syncWhenReady(attempt + 1); }, 250);
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () { syncWhenReady(0); });
+    } else {
+      syncWhenReady(0);
+    }
+
+    /* 用户点导航栏的亮/暗切换按钮时同步 */
+    if (window.MutationObserver) {
+      new MutationObserver(function () { send(paperTheme()); })
+        .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    }
+  })();
+</script>
+{{- end -}}

@@ -1,0 +1,102 @@
+baseURL = "https://sysufreeman.github.io/"
+title = "Freeman's Blog"
+theme = "PaperMod"
+
+# Hugo 0.158+ 用 locale 取代了已废弃的 languageCode
+locale = "zh-CN"
+defaultContentLanguage = "zh"
+hasCJKLanguage = true
+enableRobotsTXT = true
+enableEmoji = true
+
+# 首页输出 JSON，PaperMod 搜索功能依赖它
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+# 每页文章数（Hugo 0.123+ 的新写法，旧的 paginate= 已废弃）
+[pagination]
+  pagerSize = 10
+
+# 代码高亮
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true # 允许在 Markdown 里直接写原始 HTML
+  [markup.highlight]
+    noClasses = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
+
+[params]
+  env = "production"
+  # 只把 posts 当作文章列表来源，避免 about/archives/search 混进首页
+  mainSections = ["posts"]
+  defaultTheme = "auto" # auto / light / dark
+  ShowReadingTime = true
+  ShowShareButtons = false
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowWordCount = true
+  ShowRssButtonInSectionTermList = true
+  ShowFullTextinRSS = true
+  UseHugoToc = true
+  hideSummary = false
+  showtoc = true
+  tocopen = false
+
+  # 首页自我介绍
+  [params.homeInfoParams]
+    Title = "Hi, I'm Freeman 👋"
+    Content = "这里记录我的技术笔记与生活随想。"
+
+  # 搜索（fuse.js）参数
+  [params.fuseOpts]
+    isCaseSensitive = false
+    shouldSort = true
+    minMatchCharLength = 0
+    keys = ["title", "permalink", "summary", "content"]
+
+  [params.assets]
+    disableFingerprinting = false
+
+# 社交图标（名字必须是 PaperMod svg.html 里支持的，如 github / email / rss / zhihu / bilibili）
+[[params.socialIcons]]
+  name = "github"
+  url = "https://github.com/sysufreeman"
+
+[[params.socialIcons]]
+  name = "rss"
+  url = "/index.xml"
+
+# 顶部导航
+[[menu.main]]
+  identifier = "posts"
+  name = "文章"
+  url = "/posts/"
+  weight = 10
+
+[[menu.main]]
+  identifier = "archives"
+  name = "归档"
+  url = "/archives/"
+  weight = 20
+
+[[menu.main]]
+  identifier = "tags"
+  name = "标签"
+  url = "/tags/"
+  weight = 30
+
+[[menu.main]]
+  identifier = "search"
+  name = "搜索"
+  url = "/search/"
+  weight = 40
+
+[[menu.main]]
+  identifier = "about"
+  name = "关于"
+  url = "/about/"
+  weight = 50

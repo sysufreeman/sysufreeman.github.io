@@ -1,0 +1,12 @@
+# Hugo 构建产物（由 GitHub Actions 生成，不要提交）
+public/
+resources/_gen/
+.hugo_build.lock
+
+# macOS
+.DS_Store
+
+# 编辑器
+.vscode/
+.idea/
+*.swp

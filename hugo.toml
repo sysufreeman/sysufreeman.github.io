@@ -30,8 +30,8 @@ enableEmoji = true
 
 [params]
   env = "production"
-  # 只把 posts 当作文章列表来源，避免 about/archives/search 混进首页
-  mainSections = ["posts"]
+  # 首页/归档聚合的栏目（对应 content/ 下的顶层目录），新增栏目记得加进来
+  mainSections = ["posts", "tech", "reading"]
   defaultTheme = "auto" # auto / light / dark
   ShowReadingTime = true
   ShowShareButtons = false
@@ -71,32 +71,45 @@ enableEmoji = true
   url = "/index.xml"
 
 # 顶部导航
+# 三个内容栏目（对应 content/ 下的同名目录）
+[[menu.main]]
+  identifier = "tech"
+  name = "技术"
+  url = "/tech/"
+  weight = 10
+
+[[menu.main]]
+  identifier = "reading"
+  name = "读书"
+  url = "/reading/"
+  weight = 20
+
 [[menu.main]]
   identifier = "posts"
-  name = "文章"
+  name = "随笔"
   url = "/posts/"
-  weight = 10
+  weight = 30
 
 [[menu.main]]
   identifier = "archives"
   name = "归档"
   url = "/archives/"
-  weight = 20
+  weight = 40
 
 [[menu.main]]
   identifier = "tags"
   name = "标签"
   url = "/tags/"
-  weight = 30
+  weight = 50
 
 [[menu.main]]
   identifier = "search"
   name = "搜索"
   url = "/search/"
-  weight = 40
+  weight = 60
 
 [[menu.main]]
   identifier = "about"
   name = "关于"
   url = "/about/"
-  weight = 50
+  weight = 70

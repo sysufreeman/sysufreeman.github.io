@@ -100,7 +100,28 @@ TocOpen: false        # 目录是否默认展开
 | 默认亮/暗色 | `hugo.toml` → `defaultTheme`（`auto`/`light`/`dark`） |
 | 每页文章数 | `hugo.toml` → `[pagination] pagerSize` |
 | 社交图标 | `hugo.toml` → `[[params.socialIcons]]` |
-| 自定义样式 | 新建 `assets/css/extended/custom.css`（PaperMod 会自动加载） |
+| 自定义样式 | 新建 `assets/css/extended/*.css`（PaperMod 会自动加载） |
+| 评论区 | `hugo.toml` → `[params.giscus]`，模板在 `layouts/_partials/comments.html` |
+
+---
+
+## 评论系统
+
+用 [giscus](https://giscus.app/)，基于本仓库的 **GitHub Discussions**，免费、无广告、不用管服务器。
+
+- 全站默认开启评论（`hugo.toml` 里 `[params] comments = true`）
+- 某篇不想开评论：front matter 写 `comments: false`
+- 文章 ↔ discussion 按 **URL 路径**匹配（`mapping = "pathname"`），改了文章 URL 会变成新的一条讨论
+- 评论区主题跟随站点亮/暗切换自动同步
+
+**必须做的一步**：在仓库上安装 giscus 应用，否则评论区会报 "giscus is not installed on this repository"。
+
+1. 打开 <https://github.com/apps/giscus> → 点 **Install**
+2. 选择账号 `sysufreeman`
+3. 选 **Only select repositories** → 勾 `sysufreeman/sysufreeman.github.io`
+4. 点 **Install**
+
+> 配置键名必须是**小写**（`repoid`、`categoryid`），因为 Hugo 会把所有配置键转成小写。
 
 ---
 

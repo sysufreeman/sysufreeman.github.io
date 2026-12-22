@@ -1,0 +1,16 @@
+/* 首页自我介绍上方的圆形头像 */
+
+/* .first-entry 是 flex 纵向容器，默认 align-items: stretch 会把图片拉满整行 */
+.home-info .home-avatar {
+  align-self: flex-start;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 2px;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.13);
+}
+
+/* 暗色下阴影别太重 */
+[data-theme="dark"] .home-info .home-avatar {
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}

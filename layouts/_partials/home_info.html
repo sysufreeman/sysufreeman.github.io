@@ -1,0 +1,29 @@
+{{- /* 覆写主题的 home_info.html：在自我介绍上方加一个圆形头像
+       配置见 hugo.toml 的 [params.homeInfoParams]：image / imagesize / imagealt */ -}}
+{{- with site.Params.homeInfoParams }}
+{{- $size := .imagesize | default 120 }}
+{{- $alt := .imagealt | default "avatar" }}
+<article class="first-entry home-info">
+    {{- with .image }}
+    {{- $img := resources.Get . }}
+    {{- if $img }}
+    {{- /* 按 2 倍尺寸生成，兼容高分屏 */ -}}
+    {{- $img = $img.Fill (printf "%dx%d" (mul $size 2) (mul $size 2)) }}
+    <img class="home-avatar" src="{{ $img.RelPermalink }}" alt="{{ $alt }}"
+         width="{{ $size }}" height="{{ $size }}" loading="eager">
+    {{- else }}
+    {{- warnf "homeInfoParams.image 找不到资源：%s（应放在 assets/ 下）" . }}
+    {{- end }}
+    {{- end }}
+    <header class="entry-header">
+        <h1>{{ .Title | markdownify }}</h1>
+    </header>
+    <div class="entry-content md-content">
+        {{ $opts := dict "display" "block" }}
+        {{ .Content | $.Page.RenderString $opts }}
+    </div>
+    <footer class="entry-footer">
+        {{ partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}
+    </footer>
+</article>
+{{- end -}}

@@ -68,6 +68,10 @@ enableEmoji = true
   [params.homeInfoParams]
     Title = "Hi, I'm Freeman 👋"
     Content = "这里记录我的技术笔记与生活随想。"
+    # 圆形头像：图片放 assets/ 下，Hugo 会自动裁切缩放（需要正方形原图）
+    image = "images/avatar.jpg"
+    imagesize = 120
+    imagealt = "Freeman"
 
   # 搜索（fuse.js）参数
   [params.fuseOpts]

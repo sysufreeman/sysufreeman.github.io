@@ -67,6 +67,7 @@ title: "文章标题"
 date: 2026-12-20T10:00:00+08:00
 draft: false          # true = 不发布，只在本地 hugo server -D 时可见
 summary: "列表页显示的摘要"
+tags: ["经济"]        # 可选：写了会自动生成标签页，详见下面「标签」
 ShowToc: true         # 是否显示目录
 TocOpen: true         # 目录是否默认展开（侧边栏里建议开，手机上可点一下收起）
 comments: false       # 可选：关掉这篇文章的评论区
@@ -104,6 +105,35 @@ git push
 ```bash
 gh run list --limit 3
 ```
+
+## 标签
+
+标签就是 front matter 里的 `tags` 字段，写什么就是什么，**不需要提前注册**：
+
+```yaml
+tags: ["经济"]           # 一个
+tags: ["经济", "读书"]    # 多个
+
+# 也可以写成列表，标签多了更好读
+tags:
+  - 经济
+  - 读书
+```
+
+写完推上去，Hugo 会自动汇总全站用过的 tags，出现在三个地方：
+
+| 位置 | 效果 |
+|---|---|
+| `/tags/` | 汇总页，列出所有用过的标签（导航栏「标签」入口） |
+| `/tags/经济/` | 该标签的独立页，列出打了这个标签的文章 |
+| 文章底部 | 显示可点击的标签小卡片 |
+
+`categories` 是同一套机制，但导航里没有入口，只会生成 `/categories/` 页面。现在示例文章里的示例值都清空了，你可以按自己的分类习惯来填。
+
+两点注意：
+
+- **中文标签的 URL 会被百分号编码**：`/tags/经济/` 在浏览器里实际是 `/tags/%E7%BB%8F%E6%B5%8E/`。功能完全正常，只是地址栏不好看；介意就用英文，比如 `tags: ["economics"]`
+- 没写 `tags` 的文章不会显示标签，也不会留下空白（样式里已经处理过）
 
 ## 推送出错的解决办法
 
@@ -163,6 +193,8 @@ gh api -X PUT repos/sysufreeman/sysufreeman.github.io/pages -f build_type=workfl
 | 导航菜单（含下拉） | `hugo.toml` → `[[menu.main]]` |
 | 评论区 | `hugo.toml` → `[params.giscus]` |
 | 亮/暗色默认 | `hugo.toml` → `defaultTheme` |
+| 标签 | 每篇文章 front matter 的 `tags`（见上文「标签」） |
+| 目录默认展开 | `hugo.toml` → `tocopen`（单篇用 `TocOpen: false` 覆盖） |
 | 自定义样式 | 新建 `assets/css/extended/*.css`（PaperMod 自动加载） |
 
 ### 加一个下拉菜单项

@@ -1,0 +1,100 @@
+/* ===== 顶部导航二级下拉菜单 =====
+   配合 layouts/_partials/header.html 使用
+   配置：hugo.toml 的 [[menu.main]] 里给子项加 parent = "父项 identifier" */
+
+.menu > li {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* PaperMod 给 .menu 设了 overflow-x: auto，会把绝对定位的下拉面板整个裁掉。
+   桌面端必须放开，否则下拉根本显示不出来 */
+@media (min-width: 769px) {
+  .menu {
+    overflow: visible;
+  }
+}
+
+/* 父项右侧的小箭头 */
+.menu .menu-caret {
+  margin-inline-start: 4px;
+  opacity: 0.7;
+  vertical-align: middle;
+  transition: transform 0.18s ease;
+}
+
+.menu .menu-item-has-children:hover > a .menu-caret,
+.menu .menu-item-has-children:focus-within > a .menu-caret {
+  transform: rotate(180deg);
+}
+
+/* 下拉面板 */
+.menu .submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 100;
+  display: block; /* 覆盖 .menu 的 display: flex */
+  min-width: 150px;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  white-space: nowrap;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+}
+
+/* 鼠标从父项移到下拉面板时，中间那段空隙会导致 hover 中断，
+   用一个透明桥接区盖住 */
+.menu .submenu::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
+}
+
+.menu .menu-item-has-children:hover > .submenu,
+.menu .menu-item-has-children:focus-within > .submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.menu .submenu li {
+  display: block;
+}
+
+.menu .submenu a {
+  display: block;
+  padding: 7px 16px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--primary);
+  transition: background 0.15s ease;
+}
+
+.menu .submenu a:hover {
+  background: var(--code-bg);
+}
+
+[data-theme="dark"] .menu .submenu {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* 移动端：导航栏是可横向滚动的，下拉面板容易溢出屏幕。
+   这里直接隐藏，子栏目仍可通过父栏目页（/tech/、/reading/）进入 */
+@media (max-width: 768px) {
+  .menu .menu-caret,
+  .menu .submenu {
+    display: none;
+  }
+}

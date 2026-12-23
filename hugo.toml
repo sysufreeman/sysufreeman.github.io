@@ -100,11 +100,27 @@ enableEmoji = true
   url = "/tech/"
   weight = 10
 
+# 二级菜单（下拉）：加 parent 指向父项的 identifier 即可
+[[menu.main]]
+  identifier = "tech-notes"
+  name = "笔记"
+  url = "/tech/notes/"
+  parent = "tech"
+  weight = 1
+
 [[menu.main]]
   identifier = "reading"
   name = "读书"
   url = "/reading/"
   weight = 20
+
+# 二级菜单（下拉）
+[[menu.main]]
+  identifier = "reading-notes"
+  name = "读书笔记"
+  url = "/reading/notes/"
+  parent = "reading"
+  weight = 1
 
 [[menu.main]]
   identifier = "posts"

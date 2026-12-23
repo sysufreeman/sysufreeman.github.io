@@ -3,8 +3,6 @@ title: "Hello, World —— 博客开张了"
 date: 2026-12-20T10:00:00+08:00
 draft: false
 summary: "这套博客的使用手册：怎么写文章、常用命令、推送失败的排查办法。"
-tags: ["Hugo", "PaperMod", "GitHub Pages"]
-categories: ["建站"]
 ShowToc: true
 TocOpen: true
 ---
@@ -69,8 +67,6 @@ title: "文章标题"
 date: 2026-12-20T10:00:00+08:00
 draft: false          # true = 不发布，只在本地 hugo server -D 时可见
 summary: "列表页显示的摘要"
-tags: ["标签1", "标签2"]
-categories: ["分类"]
 ShowToc: true         # 是否显示目录
 TocOpen: true         # 目录是否默认展开（侧边栏里建议开，手机上可点一下收起）
 comments: false       # 可选：关掉这篇文章的评论区

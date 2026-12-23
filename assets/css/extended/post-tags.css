@@ -1,0 +1,5 @@
+/* 没有标签的文章，PaperMod 仍会渲染一个空的 <ul class="post-tags">，
+   而 .post-footer > * 带 margin-bottom: 10px，会多出一段空白。这里收掉。 */
+.post-tags:empty {
+  display: none;
+}

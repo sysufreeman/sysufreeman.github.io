@@ -3,8 +3,6 @@ title: "用 Hugo + PaperMod 搭一个自动部署的博客"
 date: 2026-12-21T15:00:00+08:00
 draft: false
 summary: "选型思路、踩过的坑，以及 push 即发布的部署流程。"
-tags: ["Hugo", "PaperMod", "GitHub Actions"]
-categories: ["建站"]
 ShowToc: true
 TocOpen: true
 ---

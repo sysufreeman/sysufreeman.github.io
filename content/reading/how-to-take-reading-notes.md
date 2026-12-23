@@ -3,8 +3,6 @@ title: "读书笔记该怎么记"
 date: 2026-12-21T20:00:00+08:00
 draft: false
 summary: "一篇示例的读书笔记，顺便示范这一栏的写法。"
-tags: ["读书方法"]
-categories: ["读书"]
 ShowToc: true
 TocOpen: true
 ---

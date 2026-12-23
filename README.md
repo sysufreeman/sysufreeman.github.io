@@ -79,7 +79,6 @@ TocOpen: false        # 目录是否默认展开
 │   │   └── *.md           #   文章
 │   ├── reading/           # 栏目：读书
 │   ├── posts/             # 栏目：随笔
-│   ├── about.md           # 「关于」页
 │   ├── archives.md        # 「归档」页（layout: archives）
 │   └── search.md          # 「搜索」页（layout: search）
 ├── themes/PaperMod/       # 主题（已随仓库一起提交）

@@ -6,7 +6,7 @@ summary: "选型思路、踩过的坑，以及 push 即发布的部署流程。"
 tags: ["Hugo", "PaperMod", "GitHub Actions"]
 categories: ["建站"]
 ShowToc: true
-TocOpen: false
+TocOpen: true
 ---
 
 ## 为什么选 Hugo

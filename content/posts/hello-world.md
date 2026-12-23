@@ -72,7 +72,7 @@ summary: "列表页显示的摘要"
 tags: ["标签1", "标签2"]
 categories: ["分类"]
 ShowToc: true         # 是否显示目录
-TocOpen: false        # 目录是否默认展开
+TocOpen: true         # 目录是否默认展开（侧边栏里建议开，手机上可点一下收起）
 comments: false       # 可选：关掉这篇文章的评论区
 ---
 ```
@@ -187,7 +187,7 @@ gh api -X PUT repos/sysufreeman/sysufreeman.github.io/pages -f build_type=workfl
 - 标题、表格、列表、引用块 ✅
 - 代码块（带复制按钮）✅
 - 行内代码 `like this` ✅
-- 目录自动生成（靠 `ShowToc: true`）✅
+- 目录自动生成，宽屏下固定在**右侧边栏**，点进小节后还能继续跳转（靠 `ShowToc: true`）✅
 
 > 引用块长这样，可以用来强调观点。
 

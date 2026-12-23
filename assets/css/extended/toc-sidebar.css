@@ -1,0 +1,99 @@
+/* ===== 文章目录（TOC）改为右侧边栏 + sticky =====
+   默认 PaperMod 把 <details class="toc"> 放在正文顶部，点进某个小节后
+   目录滚出视野就回不来了。宽屏下挪到右侧并固定，随时可以继续跳转。
+   窄屏（<1200px）保持原来的顶部折叠块，不影响手机阅读。 */
+
+@media (min-width: 1200px) {
+  /* 文章页容器加宽，给右侧栏腾位置。
+     body.list 是列表页（首页/栏目/归档/搜索），不受影响 */
+  body:not(.list) .main {
+    max-width: calc(1010px + var(--gap) * 2);
+  }
+
+  .post-single {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    grid-template-areas:
+      "header   header"
+      "content  toc"
+      "footer   footer"
+      "comments comments";
+    column-gap: 40px;
+    align-items: start;
+  }
+
+  .post-single > .post-header { grid-area: header; }
+  .post-single > .post-content { grid-area: content; min-width: 0; }
+  .post-single > .toc { grid-area: toc; }
+  .post-single > .post-footer { grid-area: footer; }
+  .post-single > .comments { grid-area: comments; }
+
+  /* 封面图等其它子元素占满整行，避免掉进侧栏那一列 */
+  .post-single > *:not(.post-header):not(.post-content):not(.toc):not(.post-footer):not(.comments) {
+    grid-column: 1 / -1;
+  }
+
+  /* 没有目录的文章收回单列，别留一块空白 */
+  .post-single:not(:has(> .toc)) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "header"
+      "content"
+      "footer"
+      "comments";
+  }
+
+  /* ---- 侧栏本身 ---- */
+  .post-single > .toc {
+    position: sticky;
+    top: 16px;          /* .header 不是固定定位，会随页面滚走，16px 即可 */
+    align-self: start;
+    margin-bottom: 0;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .post-single > .toc summary {
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .post-single > .toc .inner {
+    padding: 0.7rem 1rem;
+  }
+
+  .post-single > .toc ul {
+    list-style: none;
+    margin: 0;
+    padding-left: 0.9rem;
+  }
+
+  .post-single > .toc .inner > nav > ul {
+    padding-left: 0;
+  }
+
+  .post-single > .toc li {
+    margin: 0.22rem 0;
+    line-height: 1.5;
+  }
+
+  .post-single > .toc a {
+    font-size: 14px;
+    color: var(--secondary);
+  }
+
+  .post-single > .toc a:hover {
+    color: var(--primary);
+  }
+}
+
+/* 超宽屏下把侧栏再放宽一点，读起来更舒服 */
+@media (min-width: 1440px) {
+  body:not(.list) .main {
+    max-width: calc(1090px + var(--gap) * 2);
+  }
+  .post-single {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+}

@@ -6,7 +6,7 @@ summary: "一篇示例的读书笔记，顺便示范这一栏的写法。"
 tags: ["读书方法"]
 categories: ["读书"]
 ShowToc: true
-TocOpen: false
+TocOpen: true
 ---
 
 > 这是一篇示例文章，用来演示「读书」这个栏目怎么用。可以随时删掉。

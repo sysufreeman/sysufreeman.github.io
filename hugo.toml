@@ -44,7 +44,8 @@ enableEmoji = true
   UseHugoToc = true
   hideSummary = false
   showtoc = true
-  tocopen = false
+  # 目录默认展开：侧边栏里塌着不好用。某篇想收起就在 front matter 写 TocOpen: false
+  tocopen = true
   # 全站默认开启评论；某篇文章不想开评论就在 front matter 写 comments: false
   comments = true
 
